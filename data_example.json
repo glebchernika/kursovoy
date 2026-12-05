@@ -1,0 +1,136 @@
+{
+  "project": {
+    "name": "Строительство молочно-товарного комплекса (ОАО «Молочные нивы», условные данные)",
+    "investment": 21.0,
+    "horizon": 12,
+    "tax_rate": 0.2,
+    "owner_discount_rate": 0.1425,
+    "min_equity_share": 0.3,
+    "max_debt_share": 0.7,
+    "min_dscr": 1.2,
+    "preliminary_discount_rate": 0.1,
+    "npv_check_rates": [
+      0.08,
+      0.12
+    ]
+  },
+  "operations": {
+    "head_count": 800,
+    "yield_per_head": 8500,
+    "commercial_share": 0.96,
+    "price": 1.2,
+    "other_revenue_share": 0.18,
+    "ramp": [
+      0.6,
+      0.85,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "variable_cost_share": 0.56,
+    "fixed_costs": 0.3,
+    "first_year_fixed_factor": 0.8,
+    "depreciation_years": 15,
+    "working_capital": 2.1,
+    "salvage_share": 0.35
+  },
+  "sources": [
+    {
+      "name": "Собственные средства",
+      "kind": "own_equity",
+      "limit": 3.2,
+      "cost": 0.1425
+    },
+    {
+      "name": "Льготный кредит",
+      "kind": "debt",
+      "limit": 12.0,
+      "rate": 0.05,
+      "term": 12,
+      "grace": 2,
+      "repayment": "equal_principal",
+      "fee": 0.0,
+      "market": false
+    },
+    {
+      "name": "Коммерческий кредит",
+      "kind": "debt",
+      "limit": 7.0,
+      "rate": 0.14,
+      "term": 7,
+      "grace": 1,
+      "repayment": "equal_principal",
+      "fee": 0.005,
+      "market": true
+    },
+    {
+      "name": "Лизинг оборудования",
+      "kind": "debt",
+      "limit": 7.0,
+      "rate": 0.125,
+      "term": 7,
+      "grace": 0,
+      "repayment": "annuity",
+      "fee": 0.01,
+      "market": true
+    },
+    {
+      "name": "Облигации",
+      "kind": "debt",
+      "limit": 4.0,
+      "min_volume": 1.5,
+      "rate": 0.115,
+      "term": 5,
+      "grace": 0,
+      "repayment": "bullet",
+      "fee": 0.01,
+      "market": true
+    },
+    {
+      "name": "Стратегический инвестор",
+      "kind": "external_equity",
+      "limit": 4.0,
+      "cost": 0.18
+    }
+  ],
+  "reference_structures": {
+    "Типовая структура без господдержки": {
+      "Собственные средства": 3.2,
+      "Коммерческий кредит": 7.0,
+      "Лизинг оборудования": 7.0,
+      "Стратегический инвестор": 3.8
+    }
+  },
+  "scenarios": [
+    {
+      "name": "Рыночные ставки +3 п. п.",
+      "rate_shift": 0.03
+    },
+    {
+      "name": "Выручка −15 %",
+      "revenue_mult": 0.85
+    },
+    {
+      "name": "Ставки +3 п. п. и выручка −15 %",
+      "rate_shift": 0.03,
+      "revenue_mult": 0.85
+    },
+    {
+      "name": "Выручка −25 %",
+      "revenue_mult": 0.75
+    },
+    {
+      "name": "Льготный кредит недоступен",
+      "limit_overrides": {
+        "Льготный кредит": 0
+      }
+    }
+  ]
+}
